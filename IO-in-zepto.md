@@ -16,7 +16,7 @@ pretty similar to the `FILE` type in C or the `file` objects in Python.
 You can create them in two ways, depending on their type. There are
 two ways of opening files, namely:
 
-```
+```scheme
 (open-input-file "foo")
 (open-output-file "bar")
 ```
