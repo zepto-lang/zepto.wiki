@@ -1,3 +1,5 @@
+# IO in zepto
+
 Doing IO in zepto is pretty straightforward (or so I hope), but
 there are a few pitfalls. This tutorial aims to provide you
 with all knowledge that is necessary to print things to stdout
@@ -84,4 +86,37 @@ all of you metaprogramming fiends.
 
 ## Output
 
+Output is pretty similar to Input, only the other way around. Makes sense,
+doesn't it? The relevant function calls are:
+
+```clojure
+(write)
+(write "bla" :stdout)
+(error)
+(write "bla" :stderr)
+(write (open-input-file "foo"))
+(write? (open-input-file "foo"))
+(color :black)
+```
+
+It all behaves pretty similarly to the Input functions. If you want to
+write to stderr, either call `error` or `write` and pass in the escaped
+atom of `stderr`. Calling color will change your outputs color. If you
+are done with the funkiness, call `color` again, this time either with
+no arguments or, if you want to make it more verbose `reset` or `none`.
+
 ## IO in the standard library
+
+There are not as many standard library abstractions to IO as I would
+hope for yet. However, there are a few wrapper functions. We already
+saw two of them, namely `read?` and `write?`. The other ones are: 
+
+````clojure
+(call-with-input-file "foo" some-func)
+(call-with-output-file "bar" some-func)
+(with-input-from-file "baz" some-func)
+(with-output-to-file "fooz?" some-func)
+```
+
+*None of those are extensively tested, though*, so I would advise
+against using them at the moment.
