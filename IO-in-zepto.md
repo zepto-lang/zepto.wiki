@@ -40,7 +40,7 @@ check functions:
 
 This allows us to do something like this:
 
-```scheme
+```clojure
 (if (input-port? foo)
   (read foo)
   #f)
