@@ -1,5 +1,3 @@
-# IO in zepto
-
 Doing IO in zepto is pretty straightforward (or so I hope), but
 there are a few pitfalls. This tutorial aims to provide you
 with all knowledge that is necessary to print things to stdout
