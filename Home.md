@@ -1,7 +1,7 @@
 *Welcome to the zepto wiki!*
 
 I'm delighted to see you! Please feel free to look around.
-There is section called Getting Started which might be most
+There is section called [Getting Started](https://github.com/hellerve/zepto/wiki/Getting-Started) which might be most
 relevant if you are not experienced with any Lisp-derivative.
 If you are, I would advise you to have a look at the more "advanced"
 topics, such as [IO](https://github.com/hellerve/zepto/wiki/IO) or the 
