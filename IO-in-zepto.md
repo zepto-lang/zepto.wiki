@@ -29,7 +29,7 @@ but rather a string representing the IO error.
 How can you avoid errors like the above? Firstly, there are a few
 check functions:
 
-```
+```scheme
 (port? foo)
 (input-port? bar)
 (output-port? baz)
@@ -37,7 +37,7 @@ check functions:
 
 This allows us to do something like this:
 
-```
+```scheme
 (if (input-port? foo)
   (read foo)
   #f)
@@ -46,7 +46,7 @@ This allows us to do something like this:
 Some of such functions are defined in the IO part of the standard library.
 Here are the ones I consider the most important:
 
-```
+```scheme
 (read? input-file) ; this will either read from the port if it is a input-file
                    ; or return #f.
 (write? output-file "some important log or such") ; this is the inverse for an
