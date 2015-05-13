@@ -1,6 +1,6 @@
 Doing IO in zepto is pretty straightforward (or so I hope), but
 [there are a few pitfalls](#output). This tutorial aims to provide you
-with all knowledge that is necessary to print things to stdout
+with all knowledge that is necessary to read things or print them to stdout
 and into files.
 
 ## Introductory Terms
@@ -94,6 +94,7 @@ doesn't it? The relevant function calls are:
 (write "bla" :stderr)
 (write (open-input-file "foo"))
 (write? (open-input-file "foo"))
+(newline)
 (color :black)
 (escape-sequence 30)
 ```
