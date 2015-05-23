@@ -4,6 +4,7 @@ about each points' scope:
 
 **Small:**
 * fix single number expression (in the repl 1.5lasd is parsed as 1.5)
+* fix obscure single non-expression bug (triggered by e.g. `(begin (define x 10) (display "foo") x)` - parse error
 
 **Medium:**
 * Profiling shows getting variables(especially namespaced vars) takes ages(~86% of execution time). Fix that.
@@ -12,6 +13,8 @@ about each points' scope:
 * Make cl libraries work
 * Hashtables (SRFI 69)
 * add traceback to errors
+* add pattern matching
+* add list comprehensions
 
 **Big:**
 * Foreign Function Interface to C and Haskell
