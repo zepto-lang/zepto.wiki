@@ -284,7 +284,7 @@ namely:
 (string-append "a" "b") ; appends char or string to string
 ```
 
-The purists among you may notice some deviations from R5RS.
+The purists among you may notice some deviations from R<sup>5</sup>RS.
 Most of it is by design, although if you think some of this is
 unacceptable behaviour, create a pull request of file an issue,
 I am always open to suggestions.
@@ -335,6 +335,7 @@ I will again supply you with a list of functions for working with Lists:
 (list-ref [+ 1 2 3] 2) ; get element from list at index
 (vector->list #(1 2 3)) ; make list from vector
 (string->list "hi") ; makes list from string
+(list-append '(a) "b") ; appends element or list to list
 ```
 
 Let's talk about Vectors for a brief moment. Vectors are optimized
@@ -347,6 +348,23 @@ library that wraps vectors of vectors and makes working with such data
 easier; if you ever find yourself in a position where you have to do matrix
 manipulation, feel free to have a look at it. There is a section on matrices
 in the [Math](github.com/hellerve/zepto/wiki/Math) chapter.
+
+### List Comprehensions
+There is another syntax addition to zepto that is a bit more interesting than
+Atoms, namely List Comprehensions. They are a way of building lists from different
+lists by walking through every element in the existing list and applying some kind
+of mutation to it, possibly also filtering those elements.
+
+List comprehensions look like this:
+
+```clojure
+; [mutation | element-name <- list, optional-filter]
+[(+ x 1) | x <- [1 2 3 4], (> x 2)] ; this will return [4 5]
+[(display el) | el <- '(:h "i")] ; this will print :hi and return an empty list
+```
+
+They are a handy construct to express a map-and-filter operation concisely. 
+I hope they are as straightforward to you as I deem them to be.
 
 ## Macros
 
