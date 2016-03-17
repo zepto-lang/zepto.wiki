@@ -6,16 +6,12 @@ about each points' scope:
 
 **Small:**
 * fix single number expression (in the repl 1.5lasd is parsed as 1.5)
-* fix obscure single non-expression bug (triggered by e.g. `(begin (define x 10) (display "foo") x)` - parse error
 
 **Medium:**
 * Profiling shows getting variables(especially namespaced vars) takes ages(~86% of execution time). Fix that.
-* Create byte vector type and http library
 * Make macros more robust
 * Fix continuations
 * Make cl libraries work
-* add traceback to errors
-* add pattern matching
 
 **Big:**
 * Foreign Function Interface to C and Haskell
